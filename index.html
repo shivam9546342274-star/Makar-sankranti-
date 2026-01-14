@@ -1,0 +1,221 @@
+<script>
+  atOptions = {
+    'key' : '1ee17000cf0004867f23137e19770474',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/1ee17000cf0004867f23137e19770474/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Makar Sankranti Wishes</title>
+    <style>
+        /* CSS Styles for Decoration and Animation */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9933, #ffffff, #138808); /* Indian Flagish/Festival colors */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            max-width: 90%;
+            width: 400px;
+            border: 2px solid #ff9933;
+        }
+
+        /* GIF Image Styling */
+        .festival-img {
+            width: 100%;
+            max-height: 300px; /* Adjust height as needed */
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Animated Text Styling */
+        h1 {
+            color: #d35400;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .sender-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e74c3c;
+            text-transform: capitalize;
+            display: inline-block;
+            animation: bounce 2s infinite; /* Animation happens here */
+            text-shadow: 1px 1px 2px black;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* Input and Button Styling */
+        .input-box {
+            margin-top: 20px;
+            border-top: 1px dashed #ccc;
+            padding-top: 15px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            border: 2px solid #ff9933;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #128C7E;
+        }
+
+        .share-link-area {
+            display: none; /* Hidden by default */
+            margin-top: 15px;
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .copy-btn {
+            background-color: #333;
+            margin-top: 5px;
+        }
+        
+        small {
+            color: #555;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Message Area -->
+        <h1 id="mainMessage">Happy Makar Sankranti!</h1>
+        
+        <!-- Placeholder for Sender's Name -->
+        <div id="wishingArea"></div>
+
+        <!-- Your GIF Image -->
+        <!-- Yahan apni image ka naam jarur check karein -->
+        <img src="festival.gif" alt="Makar Sankranti Animation" class="festival-img">
+
+        <!-- Input Area to Create New Link -->
+        <div class="input-box">
+            <p>Create your own wish:</p>
+            <input type="text" id="nameInput" placeholder="Apna naam likhein...">
+            <button onclick="createLink()">👉 Share on WhatsApp 👈</button>
+        </div>
+
+        <!-- Generated Link Display Area -->
+        <div id="resultArea" class="share-link-area">
+            <small>Copy this link manually if WhatsApp doesn't open:</small>
+            <input type="text" id="generatedUrl" style="width:100%; box-sizing:border-box;" readonly>
+            <button class="copy-btn" onclick="copyText()">Copy Link</button>
+        </div>
+    </div>
+
+    <script>
+        // Page Load hone par ye function chalega
+        window.onload = function() {
+            // URL se ?n= wala parameter read karna
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('n');
+
+            if (senderName) {
+                // Agar URL me naam hai, to usko display karo
+                document.getElementById('mainMessage').innerText = "Makar Sankranti Wishes From:";
+                // Naam ko animate karne ke liye HTML add karna
+                document.getElementById('wishingArea').innerHTML = `<div class="sender-name">${senderName}</div>`;
+                document.title = `${senderName} sent you a wish!`;
+            } else {
+                // Agar naam nahi hai (Direct open kiya hai)
+                document.getElementById('wishingArea').innerHTML = `<div class="sender-name">You & Your Family</div>`;
+            }
+        };
+
+        // Link Generate karne wala function
+        function createLink() {
+            var name = document.getElementById('nameInput').value.trim();
+            
+            if (name === "") {
+                alert("Kripya apna naam likhein!");
+                return;
+            }
+
+            // Current website ka URL lena
+            var baseUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            
+            // Naya URL banana (?n=Name ke saath)
+            var newUrl = baseUrl + "?n=" + encodeURIComponent(name);
+
+            // WhatsApp Share Link banana
+            var message = `*${name}* ne aapke liye Makar Sankranti ka special surprise bheja hai! 👇\n\nIs link par click karein:\n${newUrl}`;
+            var whatsappLink = "https://wa.me/?text=" + encodeURIComponent(message);
+
+            // Link input box me show karna
+            document.getElementById('generatedUrl').value = newUrl;
+            document.getElementById('resultArea').style.display = 'block';
+
+            // User ko WhatsApp par redirect karna
+            window.open(whatsappLink, '_blank');
+        }
+
+        // Link Copy karne ka function
+        function copyText() {
+            var copyText = document.getElementById("generatedUrl");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); 
+            navigator.clipboard.writeText(copyText.value);
+            alert("Link Copied!");
+        }
+    </script>
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : '1ee17000cf0004867f23137e19770474',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/1ee17000cf0004867f23137e19770474/invoke.js"></script>
